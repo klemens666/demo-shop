@@ -776,7 +776,7 @@
     </div>
     <div class="nav-actions">
         <button class="btn-nav" id="user-panel-btn" onclick="openModal('user-modal')">👤 Üye Ol / Giriş</button>
-        <button class="btn-admin" onclick="openModal('admin-modal')">
+        <button class="btn-admin" id="admin-panel-btn" onclick="openModal('admin-modal')">
             Admin Paneli<span class="pending-badge" id="pending-badge">0</span>
         </button>
         <button class="cart-btn" onclick="openCart()">
@@ -852,7 +852,7 @@
                 <button type="button" class="link-btn" onclick="switchUserTab('forgot')">Şifremi Unuttum</button>
             </form>
 
-            <!-- Şifremi Unuttum: Aşama 1 (E-posta Gir) -->
+            <!-- Şifremi Unuttum: Aşama 1 -->
             <form id="user-forgot-form" class="login-box" style="display:none;">
                 <div class="login-hint">
                     Kayıtlı e-posta adresinizi girin; sıfırlama kodu oluşturulsun.
@@ -866,7 +866,7 @@
                 <button type="button" class="link-btn" onclick="switchUserTab('login')">← Giriş Ekranına Dön</button>
             </form>
 
-            <!-- Şifremi Unuttum: Aşama 2 (Kodu ve Yeni Şifreyi Gir) -->
+            <!-- Şifremi Unuttum: Aşama 2 -->
             <div id="user-reset-view" class="login-box" style="display:none;">
                 <div class="demo-mail-box" id="demo-reset-mail-content"></div>
                 <form id="user-reset-form" style="display:flex; flex-direction:column; gap:0.75rem;">
@@ -1745,8 +1745,12 @@
         const titleEl = document.getElementById("user-modal-title");
         const logoutBtn = document.getElementById("user-logout-btn");
         const navBtn = document.getElementById("user-panel-btn");
+        const adminBtn = document.getElementById("admin-panel-btn");
 
         if (currentUser) {
+            isAdminLoggedIn = false; // Normal kullanıcı giriş yaptığında admin oturumu kapalı tutulur
+            if (adminBtn) adminBtn.style.display = "none"; // Admin butonu normal üyeden gizlenir
+
             authView.style.display = "none";
             dashView.style.display = "flex";
             titleEl.textContent = `Kullanıcı Paneli — ${currentUser.name}`;
@@ -1762,6 +1766,8 @@
             }
             renderUserProducts();
         } else {
+            if (adminBtn) adminBtn.style.display = "inline-block"; // Çıkış yapılınca admin giriş butonu geri gelir
+
             authView.style.display = "block";
             dashView.style.display = "none";
             titleEl.textContent = "Üye Girişi & Kayıt";
@@ -1859,7 +1865,6 @@
         showToast("Giriş başarılı!");
     });
 
-    // Şifremi Unuttum: Aşama 1
     document.getElementById("user-forgot-form").addEventListener("submit", (e) => {
         e.preventDefault();
         const email = document.getElementById("u-forgot-email").value.trim().toLowerCase();
@@ -1884,7 +1889,6 @@
         showToast("Sıfırlama kodu oluşturuldu!");
     });
 
-    // Şifremi Unuttum: Aşama 2
     document.getElementById("user-reset-form").addEventListener("submit", (e) => {
         e.preventDefault();
         const code = document.getElementById("u-reset-code").value.trim();
@@ -2049,7 +2053,7 @@
         const logoutBtn = document.getElementById("admin-logout-btn");
         document.getElementById("login-error").style.display = "none";
 
-        if (isAdminLoggedIn) {
+        if (isAdminLoggedIn && !currentUser) {
             loginView.style.display = "none";
             panelView.style.display = "flex";
             titleEl.textContent = `Admin Paneli (${adminCreds.username})`;
@@ -2085,7 +2089,11 @@
         const user = document.getElementById("login-user").value.trim();
         const pass = document.getElementById("login-pass").value;
         if (user === adminCreds.username && pass === adminCreds.password) {
-            isAdminLoggedIn = true; updateAdminView(); showToast("Admin girişi başarılı!");
+            currentUser = null; // Açık kullanıcı oturumu varsa kapat
+            isAdminLoggedIn = true;
+            updateUserView();
+            updateAdminView();
+            showToast("Admin girişi başarılı!");
         } else document.getElementById("login-error").style.display = "block";
     });
 
@@ -2101,7 +2109,6 @@
         showToast("Admin bilgileri güncellendi!");
     });
 
-    // Kayıtlı Üyeler & Admin Şifre Sıfırlama / Mail Gönder
     function renderAdminUsers() {
         const container = document.getElementById("admin-user-list");
         if (users.length === 0) {
@@ -2553,6 +2560,10 @@
     function openCart() { document.getElementById("overlay").classList.add("active"); document.getElementById("cart-sidebar").classList.add("open"); }
 
     function openModal(id) {
+        if (id === "admin-modal" && currentUser && !isAdminLoggedIn) {
+            showToast("Admin paneline erişim yetkiniz yok.");
+            return;
+        }
         currentOpenCategory = null;
         document.getElementById("cart-sidebar").classList.remove("open");
         document.querySelectorAll(".modal").forEach(m => m.classList.remove("active"));
