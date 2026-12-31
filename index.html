@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modern Shop | Demo E-Ticaret</title>
+    <title>Kamp İkinci El | Demo Kamp Ekipmanları</title>
     <style>
         :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --secondary: #475569;
-            --bg: #f8fafc;
+            --primary: #1b4332;
+            --primary-light: #2d6a4f;
+            --accent: #d97706;
+            --bg: #f4f6f3;
             --card: #ffffff;
-            --text: #1e293b;
-            --muted: #64748b;
-            --border: #e2e8f0;
-            --danger: #ef4444;
-            --success: #10b981;
-            --warning: #f59e0b;
-            --shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+            --text: #1c2420;
+            --muted: #526058;
+            --border: #d8e2dc;
+            --danger: #dc2626;
+            --success: #15803d;
+            --warning: #eab308;
+            --shadow: 0 4px 12px rgba(27, 67, 50, 0.08);
         }
 
         * {
@@ -34,10 +34,9 @@
             overflow-x: hidden;
         }
 
-        /* Demo Uyarı Şeridi */
         .demo-banner {
-            background: var(--warning);
-            color: #1e293b;
+            background: var(--accent);
+            color: #fff;
             text-align: center;
             padding: 7px 12px;
             font-size: 0.85rem;
@@ -47,10 +46,9 @@
             z-index: 120;
         }
 
-        /* Navbar */
         header {
-            background: var(--card);
-            border-bottom: 1px solid var(--border);
+            background: var(--primary);
+            color: #fff;
             padding: 0.9rem 5%;
             display: flex;
             align-items: center;
@@ -60,63 +58,90 @@
             top: 34px;
             z-index: 100;
             flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
         }
 
         .logo {
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             font-weight: 800;
-            color: var(--primary);
+            color: #fff;
             cursor: pointer;
-            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            letter-spacing: -0.3px;
         }
 
         .search-box {
             flex: 1;
-            max-width: 400px;
-            min-width: 180px;
+            max-width: 440px;
+            min-width: 200px;
+            position: relative;
         }
 
         .search-box input {
             width: 100%;
-            padding: 0.55rem 1rem;
-            border: 1px solid var(--border);
+            padding: 0.55rem 2.2rem 0.55rem 1rem;
+            border: none;
             border-radius: 999px;
             outline: none;
-            font-size: 0.95rem;
+            font-size: 0.94rem;
+            color: var(--text);
         }
 
-        .search-box input:focus {
-            border-color: var(--primary);
+        .search-clear {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            color: var(--muted);
+            cursor: pointer;
+            display: none;
         }
 
         .nav-actions {
             display: flex;
             align-items: center;
-            gap: 0.7rem;
+            gap: 0.65rem;
         }
 
         .btn-admin {
-            background: var(--secondary);
+            background: var(--primary-light);
             color: #fff;
-            border: none;
+            border: 1px solid rgba(255, 255, 255, 0.25);
             border-radius: 8px;
-            padding: 0.55rem 0.95rem;
+            padding: 0.5rem 0.9rem;
             cursor: pointer;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 600;
         }
 
         .btn-admin:hover {
-            opacity: 0.92;
+            background: #40916c;
+        }
+
+        .pending-badge {
+            background: var(--warning);
+            color: #1c2420;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 999px;
+            margin-left: 5px;
+            display: none;
         }
 
         .cart-btn {
-            background: var(--bg);
-            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
             border-radius: 999px;
-            padding: 0.5rem 0.95rem;
+            padding: 0.45rem 0.9rem;
             cursor: pointer;
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             font-weight: 600;
             display: flex;
             align-items: center;
@@ -124,9 +149,9 @@
         }
 
         #cart-count {
-            background: var(--danger);
+            background: var(--accent);
             color: #fff;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 700;
             min-width: 20px;
             height: 20px;
@@ -137,23 +162,23 @@
             justify-content: center;
         }
 
-        /* Kategori Filtreleri */
         .filters {
             display: flex;
             justify-content: center;
-            gap: 0.6rem;
-            padding: 1.4rem 5% 0.5rem;
+            gap: 0.55rem;
+            padding: 1.3rem 5% 0.5rem;
             flex-wrap: wrap;
         }
 
         .filter-btn {
-            padding: 0.5rem 1.2rem;
+            padding: 0.48rem 1.05rem;
             border: 1px solid var(--border);
             background: var(--card);
             color: var(--text);
             border-radius: 999px;
             cursor: pointer;
             font-weight: 500;
+            font-size: 0.9rem;
             transition: all 0.2s;
         }
 
@@ -164,17 +189,22 @@
             color: #fff;
         }
 
-        /* Ürün Grid */
         main {
             max-width: 1280px;
             margin: 0 auto;
-            padding: 1.5rem 5% 3rem;
+            padding: 1.2rem 5% 3rem;
+        }
+
+        .result-info {
+            font-size: 0.88rem;
+            color: var(--muted);
+            margin-bottom: 1rem;
         }
 
         .product-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.4rem;
         }
 
         .product-card {
@@ -195,13 +225,14 @@
         .media-box {
             width: 100%;
             height: 185px;
-            background: linear-gradient(135deg, #e0e7ff, #f1f5f9);
+            background: linear-gradient(135deg, #d8e2dc, #e9ecef);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 3.6rem;
+            font-size: 3.8rem;
             cursor: pointer;
             overflow: hidden;
+            position: relative;
         }
 
         .media-box img {
@@ -211,6 +242,22 @@
             display: block;
         }
 
+        .condition-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .cond-sifir-gibi { background: #dcfce7; color: #166534; }
+        .cond-cok-iyi { background: #dbeafe; color: #1e40af; }
+        .cond-iyi { background: #fef3c7; color: #92400e; }
+        .cond-kullanilmis { background: #f3e8ff; color: #6b21a8; }
+
         .product-body {
             padding: 1rem;
             display: flex;
@@ -218,27 +265,38 @@
             flex: 1;
         }
 
-        .category-badge {
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             font-size: 0.72rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .category-badge {
             font-weight: 700;
             text-transform: uppercase;
-            color: var(--primary);
-            margin-bottom: 0.25rem;
+            color: var(--primary-light);
+        }
+
+        .city-badge {
+            color: var(--muted);
+            font-weight: 600;
         }
 
         .product-title {
-            font-size: 1.05rem;
-            font-weight: 600;
+            font-size: 1.04rem;
+            font-weight: 700;
             margin-bottom: 0.35rem;
             cursor: pointer;
         }
 
         .product-title:hover {
-            color: var(--primary);
+            color: var(--primary-light);
         }
 
         .rating-summary {
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             color: var(--muted);
             margin-bottom: 0.7rem;
             display: flex;
@@ -247,13 +305,14 @@
         }
 
         .rating-summary .star {
-            color: #f59e0b;
+            color: var(--accent);
             font-weight: 700;
         }
 
         .product-price {
-            font-size: 1.2rem;
+            font-size: 1.22rem;
             font-weight: 800;
+            color: var(--primary);
             margin-top: auto;
             margin-bottom: 0.8rem;
         }
@@ -264,12 +323,17 @@
         }
 
         .btn {
-            padding: 0.6rem 0.85rem;
+            padding: 0.55rem 0.85rem;
             border: none;
             border-radius: 8px;
             cursor: pointer;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
+        }
+
+        .btn-sm {
+            padding: 0.32rem 0.6rem;
+            font-size: 0.78rem;
         }
 
         .btn-primary {
@@ -279,7 +343,7 @@
         }
 
         .btn-primary:hover {
-            background: var(--primary-dark);
+            background: var(--primary-light);
         }
 
         .btn-outline {
@@ -290,16 +354,12 @@
 
         .btn-warning {
             background: var(--warning);
-            color: #1e293b;
-            padding: 0.35rem 0.65rem;
-            font-size: 0.8rem;
+            color: #1c2420;
         }
 
         .btn-danger {
             background: var(--danger);
             color: #fff;
-            padding: 0.35rem 0.65rem;
-            font-size: 0.8rem;
         }
 
         .btn-success {
@@ -314,11 +374,10 @@
             color: var(--muted);
         }
 
-        /* Overlay */
         #overlay {
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.5);
+            background: rgba(20, 33, 25, 0.55);
             display: none;
             z-index: 200;
         }
@@ -327,7 +386,6 @@
             display: block;
         }
 
-        /* Sepet Çekmecesi */
         #cart-sidebar {
             position: fixed;
             top: 0;
@@ -339,7 +397,7 @@
             z-index: 220;
             display: flex;
             flex-direction: column;
-            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.18);
             transition: right 0.25s ease;
         }
 
@@ -348,7 +406,7 @@
         }
 
         .panel-header {
-            padding: 1.1rem 1.25rem;
+            padding: 1rem 1.25rem;
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
@@ -427,7 +485,7 @@
         .checkout-btn {
             width: 100%;
             padding: 0.8rem;
-            background: var(--success);
+            background: var(--primary);
             color: #fff;
             border: none;
             border-radius: 8px;
@@ -441,18 +499,17 @@
             cursor: not-allowed;
         }
 
-        /* Modallar (Admin & Ürün Detay) */
         .modal {
             position: fixed;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
             width: 92%;
-            max-width: 700px;
+            max-width: 740px;
             max-height: 90vh;
             background: var(--card);
             border-radius: 14px;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.28);
             z-index: 230;
             display: none;
             flex-direction: column;
@@ -468,12 +525,12 @@
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 1.25rem;
+            gap: 1.2rem;
         }
 
         .section-box {
             border-top: 1px solid var(--border);
-            padding-top: 1.1rem;
+            padding-top: 1rem;
         }
 
         .login-box {
@@ -506,13 +563,13 @@
         .form-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 0.85rem;
+            gap: 0.8rem;
         }
 
         .form-group {
             display: flex;
             flex-direction: column;
-            gap: 0.3rem;
+            gap: 0.25rem;
         }
 
         .form-group.full {
@@ -520,24 +577,18 @@
         }
 
         .form-group label {
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 600;
         }
 
         .form-group input,
         .form-group select,
         .form-group textarea {
-            padding: 0.55rem 0.75rem;
+            padding: 0.52rem 0.72rem;
             border: 1px solid var(--border);
             border-radius: 8px;
             font-size: 0.92rem;
             outline: none;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            border-color: var(--primary);
         }
 
         .form-actions-row {
@@ -547,7 +598,7 @@
 
         .img-preview {
             width: 100%;
-            max-height: 150px;
+            max-height: 140px;
             object-fit: contain;
             border: 1px dashed var(--border);
             border-radius: 8px;
@@ -580,8 +631,9 @@
 
         .admin-item-actions {
             display: flex;
-            gap: 0.4rem;
+            gap: 0.35rem;
             flex-shrink: 0;
+            flex-wrap: wrap;
         }
 
         .admin-thumb {
@@ -603,7 +655,18 @@
             object-fit: cover;
         }
 
-        /* Ürün Detay Modalı */
+        .status-pill {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            margin-left: 6px;
+        }
+
+        .status-approved { background: #dcfce7; color: #166534; }
+        .status-pending { background: #fef3c7; color: #92400e; }
+
         .detail-top {
             display: grid;
             grid-template-columns: 220px 1fr;
@@ -615,7 +678,7 @@
             width: 100%;
             height: 200px;
             border-radius: 10px;
-            background: linear-gradient(135deg, #e0e7ff, #f1f5f9);
+            background: linear-gradient(135deg, #d8e2dc, #e9ecef);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -629,6 +692,22 @@
             object-fit: cover;
         }
 
+        .detail-badges {
+            display: flex;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+            margin: 0.35rem 0;
+        }
+
+        .detail-chip {
+            font-size: 0.78rem;
+            font-weight: 600;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
         .detail-desc {
             font-size: 0.92rem;
             color: var(--muted);
@@ -639,7 +718,7 @@
         .reviews-list {
             display: flex;
             flex-direction: column;
-            gap: 0.65rem;
+            gap: 0.6rem;
         }
 
         .review-card {
@@ -657,18 +736,24 @@
             margin-bottom: 0.25rem;
         }
 
+        .review-date {
+            font-size: 0.75rem;
+            color: var(--muted);
+            font-weight: 400;
+            margin-left: 6px;
+        }
+
         .review-text {
             font-size: 0.9rem;
             color: var(--text);
         }
 
-        /* Toast */
         #toast {
             position: fixed;
             bottom: 24px;
             left: 50%;
             transform: translate(-50%, 16px);
-            background: #0f172a;
+            background: var(--primary);
             color: #fff;
             padding: 0.75rem 1.35rem;
             border-radius: 999px;
@@ -686,9 +771,6 @@
         }
 
         @media (max-width: 640px) {
-            header {
-                top: 34px;
-            }
             .search-box {
                 order: 3;
                 max-width: 100%;
@@ -704,16 +786,19 @@
 <body>
 
 <div class="demo-banner">
-    Bu bir demo/test sitesidir. Gerçek sipariş ve ödeme alınmamaktadır.
+    Demo/Test İkinci El Kamp Ekipmanları Sitesi — Gerçek sipariş ve ödeme alınmamaktadır.
 </div>
 
 <header>
-    <div class="logo" onclick="resetFilters()">MODERN SHOP</div>
+    <div class="logo" onclick="resetFilters()">⛺ KAMP İKİNCİ EL</div>
     <div class="search-box">
-        <input type="text" id="search-input" placeholder="Ürün veya kategori ara...">
+        <input type="text" id="search-input" placeholder="Çadır, güç istasyonu, şehir veya yorum ara...">
+        <button class="search-clear" id="search-clear" onclick="clearSearch()" title="Temizle">&times;</button>
     </div>
     <div class="nav-actions">
-        <button class="btn-admin" onclick="openModal('admin-modal')">Admin Paneli</button>
+        <button class="btn-admin" onclick="openModal('admin-modal')">
+            Admin Paneli<span class="pending-badge" id="pending-badge">0</span>
+        </button>
         <button class="cart-btn" onclick="openCart()">
             🛒 <span id="cart-count">0</span>
         </button>
@@ -722,19 +807,20 @@
 
 <nav class="filters" id="filter-bar">
     <button class="filter-btn active" data-category="Tümü">Tümü</button>
-    <button class="filter-btn" data-category="Elektronik">Elektronik</button>
-    <button class="filter-btn" data-category="Aksesuar">Aksesuar</button>
-    <button class="filter-btn" data-category="Kamp">Kamp</button>
+    <button class="filter-btn" data-category="Çadır & Barınak">Çadır & Barınak</button>
+    <button class="filter-btn" data-category="Enerji & Aydınlatma">Enerji & Aydınlatma</button>
+    <button class="filter-btn" data-category="Mutfak & Soğutucu">Mutfak & Soğutucu</button>
+    <button class="filter-btn" data-category="Uyku & Mat">Uyku & Mat</button>
+    <button class="filter-btn" data-category="Mobilya & Aksesuar">Mobilya & Aksesuar</button>
 </nav>
 
 <main>
+    <div class="result-info" id="result-info"></div>
     <section class="product-grid" id="product-grid"></section>
 </main>
 
-<!-- Ortak Arka Plan (Overlay) -->
 <div id="overlay" onclick="closeAll()"></div>
 
-<!-- Sepet Çekmecesi -->
 <aside id="cart-sidebar">
     <div class="panel-header">
         <h3>Sepetim</h3>
@@ -746,21 +832,19 @@
             <span>Toplam:</span>
             <span id="cart-total">0,00 TL</span>
         </div>
-        <button class="checkout-btn" id="checkout-btn" onclick="completeOrder()">Siparişi Tamamla</button>
+        <button class="checkout-btn" id="checkout-btn" onclick="completeOrder()">Demo Siparişi Tamamla</button>
     </div>
 </aside>
 
-<!-- Admin Paneli Modalı -->
 <div class="modal" id="admin-modal">
     <div class="panel-header">
         <h3 id="admin-modal-title">Admin Girişi</h3>
         <div class="header-right">
-            <button id="admin-logout-btn" class="btn btn-outline" style="display:none; padding:0.35rem 0.7rem; font-size:0.82rem;" onclick="adminLogout()">Çıkış Yap</button>
+            <button id="admin-logout-btn" class="btn btn-outline btn-sm" style="display:none;" onclick="adminLogout()">Çıkış Yap</button>
             <button class="close-btn" onclick="closeAll()">&times;</button>
         </div>
     </div>
     <div class="modal-body" id="admin-modal-body">
-        <!-- 1. Giriş Ekranı -->
         <div id="admin-login-view">
             <form id="admin-login-form" class="login-box">
                 <div class="form-group">
@@ -779,32 +863,46 @@
             </form>
         </div>
 
-        <!-- 2. Yönetim Paneli İçeriği -->
         <div id="admin-panel-view" style="display:none; flex-direction:column; gap:1.25rem;">
             <form id="add-product-form" class="form-grid">
                 <div class="form-group">
-                    <label for="prod-name">Ürün Adı</label>
-                    <input type="text" id="prod-name" required placeholder="Örn: Kamp Sandalyesi">
+                    <label for="prod-name">İlan / Ürün Adı</label>
+                    <input type="text" id="prod-name" required placeholder="Örn: Quechua Arpenaz 4.1 Çadır">
                 </div>
                 <div class="form-group">
                     <label for="prod-cat">Kategori</label>
                     <select id="prod-cat">
-                        <option value="Elektronik">Elektronik</option>
-                        <option value="Aksesuar">Aksesuar</option>
-                        <option value="Kamp">Kamp</option>
+                        <option value="Çadır & Barınak">Çadır & Barınak</option>
+                        <option value="Enerji & Aydınlatma">Enerji & Aydınlatma</option>
+                        <option value="Mutfak & Soğutucu">Mutfak & Soğutucu</option>
+                        <option value="Uyku & Mat">Uyku & Mat</option>
+                        <option value="Mobilya & Aksesuar">Mobilya & Aksesuar</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label for="prod-price">Fiyat (TL)</label>
-                    <input type="number" id="prod-price" min="1" step="0.01" required placeholder="Örn: 650">
+                    <label for="prod-condition">Ürün Durumu</label>
+                    <select id="prod-condition">
+                        <option value="Sıfır Gibi">Sıfır Gibi</option>
+                        <option value="Çok İyi">Çok İyi</option>
+                        <option value="İyi">İyi</option>
+                        <option value="Kullanılmış">Kullanılmış</option>
+                    </select>
                 </div>
                 <div class="form-group">
-                    <label for="prod-emoji">Yer Tutucu Emoji (İsteğe bağlı)</label>
-                    <input type="text" id="prod-emoji" placeholder="Örn: 🪑" maxlength="4">
+                    <label for="prod-city">Şehir / Konum</label>
+                    <input type="text" id="prod-city" required placeholder="Örn: Bursa">
+                </div>
+                <div class="form-group">
+                    <label for="prod-price">Fiyat (TL)</label>
+                    <input type="number" id="prod-price" min="1" step="0.01" required placeholder="Örn: 6500">
+                </div>
+                <div class="form-group">
+                    <label for="prod-emoji">Yer Tutucu Emoji</label>
+                    <input type="text" id="prod-emoji" placeholder="Örn: ⛺" maxlength="4">
                 </div>
                 <div class="form-group full">
-                    <label for="prod-desc">Ürün Bilgisi / Açıklama</label>
-                    <textarea id="prod-desc" rows="3" placeholder="Ürünün teknik özellikleri, boyutları veya kısa tanıtımı..."></textarea>
+                    <label for="prod-desc">Ürün Bilgisi / Kullanım Durumu</label>
+                    <textarea id="prod-desc" rows="2" placeholder="Kaç kamp gördü, yırtık/eksik parça var mı, kutusu duruyor mu..."></textarea>
                 </div>
                 <div class="form-group full">
                     <label for="prod-file">Ürün Resmi Yükle (Bilgisayardan)</label>
@@ -818,14 +916,19 @@
                     <img id="img-preview" class="img-preview" alt="Önizleme">
                 </div>
                 <div class="form-group full form-actions-row">
-                    <button type="submit" id="product-submit-btn" class="btn btn-primary">Yeni Ürün Ekle</button>
+                    <button type="submit" id="product-submit-btn" class="btn btn-primary">Yeni İlan Ekle</button>
                     <button type="button" id="cancel-edit-btn" class="btn btn-outline" style="display:none;" onclick="cancelEdit()">İptal</button>
                 </div>
             </form>
 
             <div class="section-box">
-                <h4 style="margin-bottom:0.6rem;">Mevcut Ürünler</h4>
+                <h4 style="margin-bottom:0.6rem;">Mevcut İlanlar</h4>
                 <div class="admin-list" id="admin-product-list"></div>
+            </div>
+
+            <div class="section-box">
+                <h4 style="margin-bottom:0.6rem;">Yorum Yönetimi (Moderasyon)</h4>
+                <div class="admin-list" id="admin-review-list"></div>
             </div>
 
             <div class="section-box">
@@ -848,7 +951,6 @@
     </div>
 </div>
 
-<!-- Ürün Detay ve Yorumlar Modalı -->
 <div class="modal" id="detail-modal">
     <div class="panel-header">
         <h3 id="detail-title">Ürün Detayı</h3>
@@ -860,86 +962,120 @@
 <div id="toast"></div>
 
 <script>
-    const STORAGE_KEY = "modern_shop_products_v1";
-    const ADMIN_AUTH_KEY = "modern_shop_admin_creds_v1";
+    const STORAGE_KEY = "kamp_ikinci_el_v1";
+    const ADMIN_AUTH_KEY = "kamp_ikinci_el_admin_v1";
     const DEFAULT_CREDS = { username: "admin", password: "1234" };
 
     const defaultProducts = [
         {
             id: 1,
-            name: "Kablosuz Bluetooth Kulaklık",
-            category: "Elektronik",
-            price: 1490,
-            description: "Aktif gürültü engelleme, 30 saat pil ömrü ve hızlı şarj desteği.",
-            emoji: "🎧",
+            name: "Quechua Arpenaz 4.1 Aile Çadırı",
+            category: "Çadır & Barınak",
+            condition: "Çok İyi",
+            city: "Bursa",
+            price: 6800,
+            description: "Sadece 2 yaz kampında kullanıldı. Su geçirmezliği tam, fermuarlar ve poller sorunsuz.",
+            emoji: "⛺",
             image: "",
             reviews: [
-                { author: "Ahmet Y.", rating: 5, text: "Ses kalitesi ve şarj süresi gayet iyi.", date: "2026-12-10" }
+                { id: 101, author: "Serkan T.", rating: 5, text: "Aile için çok ferah, kurulumu beklediğimden kolay.", date: "2026-12-10", approved: true }
             ]
         },
         {
             id: 2,
-            name: "Akıllı Saat Spor Serisi",
-            category: "Elektronik",
-            price: 2850,
-            description: "AMOLED ekran, nabız ve uyku takibi, suya dayanıklı kasa.",
-            emoji: "⌚",
+            name: "Taşınabilir Güç İstasyonu 1024Wh",
+            category: "Enerji & Aydınlatma",
+            condition: "Sıfır Gibi",
+            city: "İzmir",
+            price: 17500,
+            description: "LiFePO4 batarya, araç ve güneş paneli şarj kabloları tam. Kutusu mevcut.",
+            emoji: "🔋",
             image: "",
             reviews: [
-                { author: "Elif K.", rating: 4, text: "Ekranı parlak, kordonu rahat.", date: "2026-12-14" }
+                { id: 102, author: "Hakan B.", rating: 5, text: "Kamp buzdolabını ve telefonları 2 gün rahat çalıştırıyor.", date: "2026-12-15", approved: true }
             ]
         },
         {
             id: 3,
-            name: "Deri Kartlık Cüzdan",
-            category: "Aksesuar",
-            price: 420,
-            description: "Hakiki deri, 6 kart bölmeli ve ince cep uyumlu tasarım.",
-            emoji: "👛",
+            name: "40L Çift Bölmeli Araç Buzdolabı",
+            category: "Mutfak & Soğutucu",
+            condition: "Çok İyi",
+            city: "Bursa",
+            price: 9200,
+            description: "12V/24V/220V uyumlu, sessiz kompresör. Sadece uzun yaz kamplarında çalıştırıldı.",
+            emoji: "🧊",
             image: "",
             reviews: []
         },
         {
             id: 4,
-            name: "Su Geçirmez Sırt Çantası",
-            category: "Aksesuar",
-            price: 890,
-            description: "15.6 inç laptop bölmeli, yağmura dayanıklı kumaş.",
-            emoji: "🎒",
+            name: "İki Gözlü Grill Kamp Ocağı",
+            category: "Mutfak & Soğutucu",
+            condition: "İyi",
+            city: "İstanbul",
+            price: 2950,
+            description: "Rüzgar siperlikli, çakmaklıklı. Izgara tepsisinde kullanıma bağlı hafif izler var.",
+            emoji: "🍳",
             image: "",
             reviews: []
         },
         {
             id: 5,
-            name: "Şarjlı LED Kamp Lambası",
-            category: "Kamp",
-            price: 520,
-            description: "3 farklı ışık modu, USB-C şarj ve çadır içi askı kancası.",
-            emoji: "🏮",
+            name: "Şişme Kamp Matı (Tek Kişilik)",
+            category: "Uyku & Mat",
+            condition: "Sıfır Gibi",
+            city: "Ankara",
+            price: 1250,
+            description: "Hiç patlağı veya yama yok, taşıma çantası ve tamir kitiyle verilecek.",
+            emoji: "🛏️",
             image: "",
             reviews: [
-                { author: "Murat D.", rating: 5, text: "Çadır içini fazlasıyla aydınlatıyor.", date: "2026-12-18" }
+                { id: 103, author: "Zeynep A.", rating: 4, text: "Yalıtımı gayet iyi, soğuk geçirmiyor.", date: "2026-12-18", approved: true }
             ]
         },
         {
             id: 6,
-            name: "Çift Kişilik Kamp Çadırı",
-            category: "Kamp",
-            price: 3400,
-            description: "Kolay kurulumlu, sineklikli ve rüzgara dayanıklı yapı.",
-            emoji: "⛺",
+            name: "Katlanabilir Alüminyum Kamp Sandalyesi",
+            category: "Mobilya & Aksesuar",
+            condition: "İyi",
+            city: "Muğla",
+            price: 850,
+            description: "Bardaklıklı, sağlam gövde. Taşıma kılıfı mevcut.",
+            emoji: "🪑",
             image: "",
             reviews: []
         }
     ];
+
+    function conditionClass(cond) {
+        if (cond === "Sıfır Gibi") return "cond-sifir-gibi";
+        if (cond === "Çok İyi") return "cond-cok-iyi";
+        if (cond === "İyi") return "cond-iyi";
+        return "cond-kullanilmis";
+    }
+
+    function normalizeProducts(list) {
+        return list.map(p => ({
+            ...p,
+            condition: p.condition || "İyi",
+            city: p.city || "Türkiye",
+            reviews: (p.reviews || []).map((r, i) => ({
+                id: r.id || (p.id * 1000 + i),
+                author: r.author || "Anonim",
+                rating: Number(r.rating) || 5,
+                text: r.text || "",
+                date: r.date || new Date().toISOString().slice(0, 10),
+                approved: r.approved !== false
+            }))
+        }));
+    }
 
     function loadAdminCreds() {
         try {
             const raw = localStorage.getItem(ADMIN_AUTH_KEY);
             if (!raw) return { ...DEFAULT_CREDS };
             const parsed = JSON.parse(raw);
-            if (parsed && parsed.username && parsed.password) return parsed;
-            return { ...DEFAULT_CREDS };
+            return parsed && parsed.username && parsed.password ? parsed : { ...DEFAULT_CREDS };
         } catch {
             return { ...DEFAULT_CREDS };
         }
@@ -956,20 +1092,21 @@
     function loadProducts() {
         try {
             const raw = localStorage.getItem(STORAGE_KEY);
-            if (!raw) return [...defaultProducts];
+            if (!raw) return normalizeProducts(defaultProducts);
             const parsed = JSON.parse(raw);
-            return Array.isArray(parsed) ? parsed : [...defaultProducts];
+            return Array.isArray(parsed) ? normalizeProducts(parsed) : normalizeProducts(defaultProducts);
         } catch {
-            return [...defaultProducts];
+            return normalizeProducts(defaultProducts);
         }
     }
 
     function saveProducts() {
         try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+            updatePendingBadge();
             return true;
         } catch {
-            showToast("Hafıza limiti doldu! Daha küçük boyutlu bir görsel deneyin.");
+            showToast("Hafıza limiti doldu! Daha küçük bir görsel deneyin.");
             return false;
         }
     }
@@ -987,11 +1124,25 @@
     const formatTL = (val) =>
         Number(val).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL";
 
+    function getApprovedReviews(product) {
+        return (product.reviews || []).filter(r => r.approved);
+    }
+
     function getRatingStats(product) {
-        const list = product.reviews || [];
+        const list = getApprovedReviews(product);
         if (list.length === 0) return { avg: 0, count: 0 };
         const sum = list.reduce((acc, r) => acc + Number(r.rating), 0);
         return { avg: sum / list.length, count: list.length };
+    }
+
+    function updatePendingBadge() {
+        const pendingCount = products.reduce(
+            (sum, p) => sum + (p.reviews || []).filter(r => !r.approved).length,
+            0
+        );
+        const badge = document.getElementById("pending-badge");
+        badge.textContent = pendingCount;
+        badge.style.display = pendingCount > 0 ? "inline-block" : "none";
     }
 
     function showToast(msg) {
@@ -1003,47 +1154,63 @@
     }
 
     function renderMedia(product) {
-        if (product.image) {
-            return `<img src="${product.image}" alt="${product.name}">`;
-        }
-        return product.emoji || "📦";
+        if (product.image) return `<img src="${product.image}" alt="${product.name}">`;
+        return product.emoji || "⛺";
     }
 
     function renderProducts() {
         const grid = document.getElementById("product-grid");
+        const resultInfo = document.getElementById("result-info");
         const q = searchQuery.trim().toLowerCase();
+
+        document.getElementById("search-clear").style.display = q ? "block" : "none";
 
         const filtered = products.filter(p => {
             const catOk = activeCategory === "Tümü" || p.category === activeCategory;
+            if (!q) return catOk;
+            const approvedText = getApprovedReviews(p).map(r => `${r.author} ${r.text}`).join(" ").toLowerCase();
             const searchOk =
                 p.name.toLowerCase().includes(q) ||
                 p.category.toLowerCase().includes(q) ||
-                (p.description || "").toLowerCase().includes(q);
+                (p.city || "").toLowerCase().includes(q) ||
+                (p.condition || "").toLowerCase().includes(q) ||
+                (p.description || "").toLowerCase().includes(q) ||
+                approvedText.includes(q);
             return catOk && searchOk;
         });
 
+        resultInfo.textContent = q
+            ? `"${searchQuery}" araması için ${filtered.length} ikinci el ilan bulundu.`
+            : `${activeCategory === "Tümü" ? "Tüm kamp ekipmanları" : activeCategory} (${filtered.length} ilan)`;
+
         if (filtered.length === 0) {
-            grid.innerHTML = `<div class="empty-state">Aradığınız kriterlere uygun ürün bulunamadı.</div>`;
+            grid.innerHTML = `<div class="empty-state">Aradığınız kriterlere uygun kamp ürünü bulunamadı.</div>`;
             return;
         }
 
         grid.innerHTML = filtered.map(p => {
             const { avg, count } = getRatingStats(p);
             const ratingHtml = count > 0
-                ? `<span class="star">⭐ ${avg.toFixed(1)}</span> <span>(${count} yorum)</span>`
+                ? `<span class="star">⭐ ${avg.toFixed(1)}</span> <span>(${count} onaylı yorum)</span>`
                 : `<span>Henüz yorum yok</span>`;
 
             return `
                 <article class="product-card">
-                    <div class="media-box" onclick="openDetail(${p.id})">${renderMedia(p)}</div>
+                    <div class="media-box" onclick="openDetail(${p.id})">
+                        <span class="condition-tag ${conditionClass(p.condition)}">${p.condition}</span>
+                        ${renderMedia(p)}
+                    </div>
                     <div class="product-body">
-                        <span class="category-badge">${p.category}</span>
+                        <div class="meta-row">
+                            <span class="category-badge">${p.category}</span>
+                            <span class="city-badge">📍 ${p.city}</span>
+                        </div>
                         <h3 class="product-title" onclick="openDetail(${p.id})">${p.name}</h3>
                         <div class="rating-summary">${ratingHtml}</div>
                         <div class="product-price">${formatTL(p.price)}</div>
                         <div class="card-actions">
                             <button class="btn btn-primary" onclick="addToCart(${p.id})">Sepete Ekle</button>
-                            <button class="btn btn-outline" onclick="openDetail(${p.id})">Detay</button>
+                            <button class="btn btn-outline" onclick="openDetail(${p.id})">İncele</button>
                         </div>
                     </div>
                 </article>
@@ -1051,15 +1218,12 @@
         }).join("");
     }
 
-    // Admin Görünüm Kontrolü
     function updateAdminView() {
         const loginView = document.getElementById("admin-login-view");
         const panelView = document.getElementById("admin-panel-view");
         const titleEl = document.getElementById("admin-modal-title");
         const logoutBtn = document.getElementById("admin-logout-btn");
-        const errorEl = document.getElementById("login-error");
-
-        errorEl.style.display = "none";
+        document.getElementById("login-error").style.display = "none";
 
         if (isAdminLoggedIn) {
             loginView.style.display = "none";
@@ -1068,6 +1232,7 @@
             logoutBtn.style.display = "inline-block";
             document.getElementById("new-admin-user").value = adminCreds.username;
             renderAdminList();
+            renderAdminReviews();
         } else {
             loginView.style.display = "block";
             panelView.style.display = "none";
@@ -1114,33 +1279,93 @@
     function renderAdminList() {
         const container = document.getElementById("admin-product-list");
         if (products.length === 0) {
-            container.innerHTML = `<p style="color:var(--muted);">Henüz ürün yok.</p>`;
+            container.innerHTML = `<p style="color:var(--muted);">Henüz ilan yok.</p>`;
             return;
         }
         container.innerHTML = products.map(p => `
             <div class="admin-item">
                 <div class="admin-item-left">
-                    <div class="admin-thumb">${p.image ? `<img src="${p.image}" alt="">` : (p.emoji || "📦")}</div>
+                    <div class="admin-thumb">${p.image ? `<img src="${p.image}" alt="">` : (p.emoji || "⛺")}</div>
                     <div>
                         <strong>${p.name}</strong><br>
-                        <small style="color:var(--muted);">${p.category} • ${formatTL(p.price)}</small>
+                        <small style="color:var(--muted);">${p.category} • ${p.condition} • 📍${p.city} • ${formatTL(p.price)}</small>
                     </div>
                 </div>
                 <div class="admin-item-actions">
-                    <button class="btn btn-warning" onclick="startEdit(${p.id})">Düzenle</button>
-                    <button class="btn btn-danger" onclick="deleteProduct(${p.id})">Sil</button>
+                    <button class="btn btn-warning btn-sm" onclick="startEdit(${p.id})">Düzenle</button>
+                    <button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})">Sil</button>
                 </div>
             </div>
         `).join("");
     }
 
+    function renderAdminReviews() {
+        const container = document.getElementById("admin-review-list");
+        const allReviews = [];
+        products.forEach(p => {
+            (p.reviews || []).forEach(r => {
+                allReviews.push({ productId: p.id, productName: p.name, ...r });
+            });
+        });
+
+        allReviews.sort((a, b) => Number(a.approved) - Number(b.approved) || b.id - a.id);
+
+        if (allReviews.length === 0) {
+            container.innerHTML = `<p style="color:var(--muted); font-size:0.88rem;">Henüz hiç yorum yok.</p>`;
+            return;
+        }
+
+        container.innerHTML = allReviews.map(r => `
+            <div class="admin-item">
+                <div>
+                    <strong>${r.author}</strong> — <small>${r.productName}</small>
+                    <span class="status-pill ${r.approved ? "status-approved" : "status-pending"}">
+                        ${r.approved ? "Yayında" : "Onay Bekliyor"}
+                    </span>
+                    <div style="font-size:0.82rem; color:#d97706;">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</div>
+                    <div style="font-size:0.86rem; color:var(--muted);">${r.text}</div>
+                </div>
+                <div class="admin-item-actions">
+                    ${r.approved
+                        ? `<button class="btn btn-outline btn-sm" onclick="toggleReviewApproval(${r.productId}, ${r.id})">Gizle</button>`
+                        : `<button class="btn btn-success btn-sm" onclick="toggleReviewApproval(${r.productId}, ${r.id})">Onayla</button>`
+                    }
+                    <button class="btn btn-danger btn-sm" onclick="deleteReview(${r.productId}, ${r.id})">Sil</button>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    function toggleReviewApproval(productId, reviewId) {
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+        const review = (product.reviews || []).find(r => r.id === reviewId);
+        if (!review) return;
+        review.approved = !review.approved;
+        saveProducts();
+        renderProducts();
+        renderAdminReviews();
+        showToast(review.approved ? "Yorum onaylandı ve yayınlandı." : "Yorum gizlendi.");
+    }
+
+    function deleteReview(productId, reviewId) {
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+        product.reviews = (product.reviews || []).filter(r => r.id !== reviewId);
+        saveProducts();
+        renderProducts();
+        renderAdminReviews();
+        showToast("Yorum silindi.");
+    }
+
     function startEdit(id) {
         const p = products.find(item => item.id === id);
         if (!p) return;
-
         editingProductId = p.id;
         document.getElementById("prod-name").value = p.name;
         document.getElementById("prod-cat").value = p.category;
+        document.getElementById("prod-condition").value = p.condition || "İyi";
+        document.getElementById("prod-city").value = p.city || "";
         document.getElementById("prod-price").value = p.price;
         document.getElementById("prod-emoji").value = p.emoji || "";
         document.getElementById("prod-desc").value = p.description || "";
@@ -1176,7 +1401,7 @@
         const preview = document.getElementById("img-preview");
         if (preview) preview.style.display = "none";
         const submitBtn = document.getElementById("product-submit-btn");
-        if (submitBtn) submitBtn.textContent = "Yeni Ürün Ekle";
+        if (submitBtn) submitBtn.textContent = "Yeni İlan Ekle";
         const cancelBtn = document.getElementById("cancel-edit-btn");
         if (cancelBtn) cancelBtn.style.display = "none";
     }
@@ -1188,11 +1413,11 @@
         saveProducts();
         renderProducts();
         renderAdminList();
+        renderAdminReviews();
         renderCart();
-        showToast("Ürün silindi.");
+        showToast("İlan silindi.");
     }
 
-    // Ürün Resmi Yükleme (FileReader)
     document.getElementById("prod-file").addEventListener("change", (e) => {
         const file = e.target.files[0];
         const preview = document.getElementById("img-preview");
@@ -1210,106 +1435,86 @@
         reader.readAsDataURL(file);
     });
 
-    // Yeni Ürün Ekleme veya Mevcut Ürünü Güncelleme
     document.getElementById("add-product-form").addEventListener("submit", (e) => {
         e.preventDefault();
         const name = document.getElementById("prod-name").value.trim();
         const category = document.getElementById("prod-cat").value;
+        const condition = document.getElementById("prod-condition").value;
+        const city = document.getElementById("prod-city").value.trim();
         const price = parseFloat(document.getElementById("prod-price").value);
         const description = document.getElementById("prod-desc").value.trim();
-        const emoji = document.getElementById("prod-emoji").value.trim() || "📦";
+        const emoji = document.getElementById("prod-emoji").value.trim() || "⛺";
         const url = document.getElementById("prod-url").value.trim();
         const finalImage = uploadedBase64 || url || "";
 
         if (editingProductId !== null) {
             const idx = products.findIndex(p => p.id === editingProductId);
             if (idx === -1) return;
-
             const backup = { ...products[idx] };
-            products[idx] = {
-                ...products[idx],
-                name,
-                category,
-                price,
-                description,
-                emoji,
-                image: finalImage
-            };
-
+            products[idx] = { ...products[idx], name, category, condition, city, price, description, emoji, image: finalImage };
             if (!saveProducts()) {
                 products[idx] = backup;
                 return;
             }
-
-            // Sepetteki ürün bilgilerini de güncelle
             const cartItem = cart.find(i => i.id === editingProductId);
             if (cartItem) {
                 cartItem.name = name;
                 cartItem.price = price;
                 renderCart();
             }
-
             cancelEdit();
             renderProducts();
             renderAdminList();
-            showToast("Ürün güncellendi!");
+            showToast("İlan güncellendi!");
             return;
         }
 
-        const newProduct = {
-            id: Date.now(),
-            name,
-            category,
-            price,
-            description,
-            emoji,
-            image: finalImage,
-            reviews: []
-        };
-
-        products.unshift(newProduct);
+        products.unshift({ id: Date.now(), name, category, condition, city, price, description, emoji, image: finalImage, reviews: [] });
         if (!saveProducts()) {
             products.shift();
             return;
         }
-
         cancelEdit();
         renderProducts();
         renderAdminList();
-        showToast("Yeni ürün eklendi!");
+        showToast("Yeni kamp ilanı eklendi!");
     });
 
-    // Ürün Detay ve Yorumlar
     function openDetail(id) {
         const p = products.find(item => item.id === id);
         if (!p) return;
 
+        const approved = getApprovedReviews(p);
         const { avg, count } = getRatingStats(p);
         document.getElementById("detail-title").textContent = p.name;
 
-        const reviewsHtml = (p.reviews || []).length > 0
-            ? p.reviews.map(r => `
+        const reviewsHtml = approved.length > 0
+            ? approved.map(r => `
                 <div class="review-card">
                     <div class="review-header">
-                        <span>${r.author}</span>
-                        <span style="color:#f59e0b;">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</span>
+                        <span>${r.author}<span class="review-date">${r.date || ""}</span></span>
+                        <span style="color:#d97706;">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</span>
                     </div>
                     <p class="review-text">${r.text}</p>
                 </div>
             `).join("")
-            : `<p style="color:var(--muted);font-size:0.9rem;">Bu ürün için henüz yorum yapılmamış.</p>`;
+            : `<p style="color:var(--muted);font-size:0.9rem;">Bu ilan için henüz onaylanmış yorum yok.</p>`;
 
         const descHtml = p.description
             ? `<p class="detail-desc">${p.description}</p>`
-            : `<p class="detail-desc">Bu ürün için açıklama eklenmemiş.</p>`;
+            : `<p class="detail-desc">Bu ilan için açıklama eklenmemiş.</p>`;
 
         document.getElementById("detail-body").innerHTML = `
             <div class="detail-top">
                 <div class="detail-media">${renderMedia(p)}</div>
                 <div>
-                    <span class="category-badge">${p.category}</span>
+                    <div class="detail-badges">
+                        <span class="detail-chip">${p.category}</span>
+                        <span class="detail-chip">Durum: ${p.condition}</span>
+                        <span class="detail-chip">📍 ${p.city}</span>
+                    </div>
                     <div class="rating-summary" style="margin-top:0.3rem;">
-                        ${count > 0 ? `<span class="star">⭐ ${avg.toFixed(1)}</span> (${count} yorum)` : "Henüz puanlanmadı"}
+                        ${count > 0 ? `<span class="star">⭐ ${avg.toFixed(1)}</span> (${count} onaylı yorum)` : "Henüz puanlanmadı"}
                     </div>
                     ${descHtml}
                     <div class="product-price" style="font-size:1.5rem;">${formatTL(p.price)}</div>
@@ -1318,11 +1523,14 @@
             </div>
 
             <div class="section-box">
-                <h4 style="margin-bottom:0.65rem;">Yorum Ekle</h4>
+                <h4 style="margin-bottom:0.4rem;">Yorum / Soru Ekle</h4>
+                <p style="font-size:0.82rem; color:var(--muted); margin-bottom:0.65rem;">
+                    Gönderilen yorumlar admin onayından sonra yayınlanır.
+                </p>
                 <form onsubmit="submitReview(event, ${p.id})" class="form-grid">
                     <div class="form-group">
                         <label>Adınız</label>
-                        <input type="text" id="rev-author" required placeholder="Örn: Caner">
+                        <input type="text" id="rev-author" required placeholder="Örn: Emre">
                     </div>
                     <div class="form-group">
                         <label>Puanınız</label>
@@ -1336,16 +1544,16 @@
                     </div>
                     <div class="form-group full">
                         <label>Yorumunuz</label>
-                        <textarea id="rev-text" rows="2" required placeholder="Ürün hakkındaki deneyiminiz..."></textarea>
+                        <textarea id="rev-text" rows="2" required placeholder="Ürün durumu hakkında yorumunuz veya sorunuz..."></textarea>
                     </div>
                     <div class="form-group full">
-                        <button type="submit" class="btn btn-primary">Yorumu Gönder</button>
+                        <button type="submit" class="btn btn-primary">Gönder</button>
                     </div>
                 </form>
             </div>
 
             <div class="section-box">
-                <h4 style="margin-bottom:0.65rem;">Kullanıcı Yorumları (${count})</h4>
+                <h4 style="margin-bottom:0.65rem;">Onaylanmış Yorumlar (${count})</h4>
                 <div class="reviews-list">${reviewsHtml}</div>
             </div>
         `;
@@ -1364,19 +1572,19 @@
 
         if (!product.reviews) product.reviews = [];
         product.reviews.unshift({
+            id: Date.now(),
             author,
             rating,
             text,
-            date: new Date().toISOString().slice(0, 10)
+            date: new Date().toISOString().slice(0, 10),
+            approved: false
         });
 
         saveProducts();
-        renderProducts();
         openDetail(productId);
-        showToast("Yorumunuz eklendi.");
+        showToast("Yorumunuz alındı, admin onayından sonra yayınlanacak.");
     }
 
-    // Sepet İşlemleri
     function addToCart(id) {
         const product = products.find(p => p.id === id);
         if (!product) return;
@@ -1424,7 +1632,7 @@
                     <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
                     <span>${item.qty}</span>
                     <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
-                    <button class="btn btn-danger" onclick="removeFromCart(${item.id})">Sil</button>
+                    <button class="btn btn-danger btn-sm" onclick="removeFromCart(${item.id})">Sil</button>
                 </div>
             </div>
         `).join("");
@@ -1438,7 +1646,6 @@
         showToast("Demo sipariş alındı! Gerçek ödeme yapılmamıştır.");
     }
 
-    // Modal & Sidebar Yönetimi (Çakışmasız)
     function closeAll() {
         document.getElementById("overlay").classList.remove("active");
         document.getElementById("cart-sidebar").classList.remove("open");
@@ -1456,6 +1663,12 @@
         if (id === "admin-modal") updateAdminView();
         document.getElementById("overlay").classList.add("active");
         document.getElementById(id).classList.add("active");
+    }
+
+    function clearSearch() {
+        searchQuery = "";
+        document.getElementById("search-input").value = "";
+        renderProducts();
     }
 
     function resetFilters() {
@@ -1480,7 +1693,7 @@
         renderProducts();
     });
 
-    // Başlat
+    updatePendingBadge();
     renderProducts();
     renderCart();
 </script>
