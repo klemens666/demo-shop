@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kamp İkinci El | Demo Kamp Ekipmanları</title>
+    <!-- Gerçek Türkiye Haritası için Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <style>
         :root {
             --primary: #1b4332;
@@ -179,7 +182,6 @@
             padding: 1.5rem 5% 3.5rem;
         }
 
-        /* --- KAMP HAVA DURUMU ŞERİDİ --- */
         .weather-strip {
             background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
             color: #fff;
@@ -267,7 +269,6 @@
 
         .forecast-card strong { display: block; margin-bottom: 0.2rem; }
 
-        /* --- HIZLI FİLTRE ÇUBUĞU --- */
         .quick-filters {
             display: flex;
             gap: 0.55rem;
@@ -481,7 +482,7 @@
             color: var(--muted);
         }
 
-        /* --- TÜRKİYE YOĞUNLUK HARİTASI (ADMIN) --- */
+        /* --- GERÇEK TÜRKİYE YOĞUNLUK HARİTASI (LEAFLET) --- */
         .tr-map-wrapper {
             background: #eef4f0;
             border: 1px solid var(--border);
@@ -490,29 +491,20 @@
             margin-top: 0.5rem;
         }
 
-        .tr-map-svg {
+        #tr-density-map {
             width: 100%;
-            height: auto;
-            display: block;
+            height: 360px;
             border-radius: 8px;
-            background: linear-gradient(180deg, #dbeafe 0%, #e0f2fe 100%);
+            border: 1px solid var(--border);
+            z-index: 1;
         }
-
-        .map-dot {
-            cursor: pointer;
-            transition: transform 0.15s, opacity 0.15s;
-            stroke: #ffffff;
-            stroke-width: 1.5;
-        }
-
-        .map-dot:hover { opacity: 0.9; stroke: #1c2420; stroke-width: 2; }
 
         .map-legend {
             display: flex;
             gap: 1rem;
             font-size: 0.78rem;
             color: var(--muted);
-            margin-top: 0.5rem;
+            margin-top: 0.55rem;
             flex-wrap: wrap;
         }
 
@@ -980,7 +972,6 @@
 </header>
 
 <main>
-    <!-- KAMP HAVA DURUMU & GÜN DOĞUMU/BATIMI ŞERİDİ -->
     <section class="weather-strip" id="weather-strip">
         <div class="weather-main-row">
             <div class="weather-left">
@@ -1041,7 +1032,6 @@
 
 <div id="overlay" onclick="closeAll()"></div>
 
-<!-- Kamp Şehri Seçim Penceresi -->
 <div class="modal" id="weather-city-modal" style="max-width:440px;">
     <div class="panel-header">
         <h3>Kamp Şehri Seç</h3>
@@ -1060,7 +1050,6 @@
     </div>
 </div>
 
-<!-- Kategori Alt Ürünler Penceresi -->
 <div class="modal" id="category-modal">
     <div class="panel-header">
         <h3 id="cat-modal-title">Bölüm</h3>
@@ -1074,7 +1063,6 @@
     </div>
 </div>
 
-<!-- Kullanıcı Paneli -->
 <div class="modal" id="user-modal">
     <div class="panel-header">
         <h3 id="user-modal-title">Üye Girişi & Kayıt</h3>
@@ -1090,7 +1078,6 @@
                 <button class="tab-btn" id="tab-register" onclick="switchUserTab('register')">Yeni Üye Ol</button>
             </div>
 
-            <!-- Giriş Formu -->
             <form id="user-login-form" class="login-box">
                 <div class="form-group">
                     <label for="u-login-email">E-posta Adresi</label>
@@ -1105,7 +1092,6 @@
                 <button type="button" class="link-btn" onclick="switchUserTab('forgot')">Şifremi Unuttum</button>
             </form>
 
-            <!-- Şifremi Unuttum: Aşama 1 -->
             <form id="user-forgot-form" class="login-box" style="display:none;">
                 <div class="login-hint">
                     Kayıtlı e-posta adresinizi girin; sıfırlama kodu oluşturulsun.
@@ -1119,7 +1105,6 @@
                 <button type="button" class="link-btn" onclick="switchUserTab('login')">← Giriş Ekranına Dön</button>
             </form>
 
-            <!-- Şifremi Unuttum: Aşama 2 -->
             <div id="user-reset-view" class="login-box" style="display:none;">
                 <div class="demo-mail-box" id="demo-reset-mail-content"></div>
                 <form id="user-reset-form" style="display:flex; flex-direction:column; gap:0.75rem;">
@@ -1140,7 +1125,6 @@
                 </form>
             </div>
 
-            <!-- Kayıt Formu -->
             <form id="user-register-form" class="login-box" style="display:none;">
                 <div class="form-group">
                     <label for="u-reg-name">Ad Soyad</label>
@@ -1165,7 +1149,6 @@
                 <button type="submit" class="btn btn-success">Kayıt Ol ve Şifre Oluştur</button>
             </form>
 
-            <!-- E-posta Doğrulama Ekranı -->
             <div id="user-verify-view" class="login-box" style="display:none;">
                 <div class="demo-mail-box" id="demo-mail-content"></div>
                 <form id="user-verify-form" style="display:flex; flex-direction:column; gap:0.75rem;">
@@ -1179,7 +1162,6 @@
             </div>
         </div>
 
-        <!-- Giriş Yapmış Kullanıcı Paneli -->
         <div id="user-dashboard-view" style="display:none; flex-direction:column; gap:1.25rem;">
             <div class="login-hint" id="user-welcome-bar" style="text-align:left;"></div>
 
@@ -1272,7 +1254,6 @@
     </div>
 </div>
 
-<!-- Sepet Çekmecesi -->
 <aside id="cart-sidebar">
     <div class="panel-header">
         <h3>Sepetim</h3>
@@ -1288,7 +1269,6 @@
     </div>
 </aside>
 
-<!-- Admin / Moderatör Paneli Modalı -->
 <div class="modal" id="admin-modal">
     <div class="panel-header">
         <h3 id="admin-modal-title">Admin Girişi</h3>
@@ -1411,16 +1391,16 @@
                 </div>
             </form>
 
-            <!-- SADECE ADMIN: TÜRKİYE YOĞUNLUK HARİTASI -->
+            <!-- GERÇEK TÜRKİYE YOĞUNLUK HARİTASI -->
             <div class="section-box admin-only-section">
                 <h4 style="color:var(--primary);">🗺️ Türkiye Üye & İlan Yoğunluk Haritası</h4>
-                <p style="font-size:0.84rem; color:var(--muted);">Bir ile tıklayarak o ildeki kayıtlı üye ve ilan sayısını görebilirsiniz.</p>
+                <p style="font-size:0.84rem; color:var(--muted);">Gerçek harita üzerinde bir şehre tıklayarak o ildeki kayıtlı üye ve ilan sayısını görebilirsiniz.</p>
                 <div class="tr-map-wrapper">
-                    <svg id="tr-density-map" class="tr-map-svg" viewBox="0 0 1000 440"></svg>
+                    <div id="tr-density-map"></div>
                     <div class="map-legend">
-                        <span class="legend-item"><span class="legend-dot" style="background:#cbd5e1;"></span> Kayıt yok</span>
-                        <span class="legend-item"><span class="legend-dot" style="background:#86efac;"></span> 1 kayıt</span>
-                        <span class="legend-item"><span class="legend-dot" style="background:#16a34a;"></span> 2 kayıt</span>
+                        <span class="legend-item"><span class="legend-dot" style="background:#94a3b8;"></span> Kayıt yok</span>
+                        <span class="legend-item"><span class="legend-dot" style="background:#22c55e;"></span> 1 kayıt</span>
+                        <span class="legend-item"><span class="legend-dot" style="background:#15803d;"></span> 2 kayıt</span>
                         <span class="legend-item"><span class="legend-dot" style="background:#d97706;"></span> 3+ kayıt</span>
                     </div>
                     <div class="map-detail-box" id="map-detail-box">
@@ -1429,7 +1409,6 @@
                 </div>
             </div>
 
-            <!-- SADECE ADMIN -->
             <div class="section-box admin-only-section">
                 <h4 style="margin-bottom:0.6rem; color:var(--primary);">Kategori Yönetimi</h4>
                 <form id="category-form" class="form-grid" style="margin-bottom:0.9rem;">
@@ -1458,7 +1437,6 @@
                 <div class="admin-list" id="admin-product-list"></div>
             </div>
 
-            <!-- SADECE ADMIN -->
             <div class="section-box admin-only-section">
                 <h4 style="margin-bottom:0.6rem;">Kayıtlı Üyeler, Rol Tanımlama & Şifre Sıfırlama</h4>
                 <div class="admin-list" id="admin-user-list"></div>
@@ -1479,7 +1457,6 @@
                 <div class="badword-tags" id="badword-list"></div>
             </div>
 
-            <!-- SADECE ADMIN -->
             <div class="section-box admin-only-section">
                 <h4 style="margin-bottom:0.65rem;">Admin Giriş Bilgilerini Değiştir</h4>
                 <form id="change-creds-form" class="form-grid">
@@ -1500,7 +1477,6 @@
     </div>
 </div>
 
-<!-- Ürün Detay ve Yorum Modalı -->
 <div class="modal" id="detail-modal">
     <div class="panel-header">
         <h3 id="detail-title">Ürün Detayı</h3>
@@ -1525,7 +1501,6 @@
 
     const ROLE_LABELS = { admin: "Admin", moderator: "Moderatör", user: "Üye" };
 
-    // 81 il yaklaşık enlem/boylam (Open-Meteo hava durumu ve Türkiye haritası için)
     const CITY_COORDS = {
         "Adana":[37.00,35.32],"Adıyaman":[37.76,38.28],"Afyonkarahisar":[38.75,30.54],"Ağrı":[39.72,43.05],
         "Aksaray":[38.37,34.03],"Amasya":[40.65,35.83],"Ankara":[39.93,32.86],"Antalya":[36.89,30.71],
@@ -1651,128 +1626,54 @@
 
     const defaultProducts = [
         {
-            id: 1,
-            name: "İki Gözlü Grill Kamp Ocağı",
-            category: "Kamp Mutfağı",
-            condition: "İyi",
-            city: "İstanbul",
-            district: "Kadıköy",
-            phone: "0532 000 00 01",
-            phoneActive: true,
-            email: "mutfak@ornek.com",
-            contactPref: "both",
-            ownerEmail: "admin",
-            price: 2950,
-            swapAllowed: true,
-            swapNote: "Kamp buzdolabı veya katlanır masa ile takas olur.",
+            id: 1, name: "İki Gözlü Grill Kamp Ocağı", category: "Kamp Mutfağı", condition: "İyi",
+            city: "İstanbul", district: "Kadıköy", phone: "0532 000 00 01", phoneActive: true,
+            email: "mutfak@ornek.com", contactPref: "both", ownerEmail: "admin", price: 2950,
+            swapAllowed: true, swapNote: "Kamp buzdolabı veya katlanır masa ile takas olur.",
             description: "Rüzgar siperlikli, çakmaklıklı. Izgara tepsisinde kullanıma bağlı hafif izler var.",
-            emoji: "🍳",
-            image: "",
-            reviews: []
+            emoji: "🍳", image: "", reviews: []
         },
         {
-            id: 2,
-            name: "Şarjlı LED Kamp Feneri (1000 Lümen)",
-            category: "Kamp Fenerleri",
-            condition: "Sıfır Gibi",
-            city: "Bursa",
-            district: "Nilüfer",
-            phone: "0532 000 00 02",
-            phoneActive: true,
-            email: "fener@ornek.com",
-            contactPref: "email",
-            ownerEmail: "admin",
-            price: 680,
-            swapAllowed: false,
-            swapNote: "",
+            id: 2, name: "Şarjlı LED Kamp Feneri (1000 Lümen)", category: "Kamp Fenerleri", condition: "Sıfır Gibi",
+            city: "Bursa", district: "Nilüfer", phone: "0532 000 00 02", phoneActive: true,
+            email: "fener@ornek.com", contactPref: "email", ownerEmail: "admin", price: 680,
+            swapAllowed: false, swapNote: "",
             description: "Powerbank özellikli, 3 farklı ışık kademesi. Kutusu tam.",
-            emoji: "🏮",
-            image: "",
-            reviews: [
-                { id: 101, author: "Serkan T.", rating: 5, text: "Gece çadır çevresini rahat aydınlatıyor.", date: "2026-12-10", approved: true }
-            ]
+            emoji: "🏮", image: "",
+            reviews: [{ id: 101, author: "Serkan T.", rating: 5, text: "Gece çadır çevresini rahat aydınlatıyor.", date: "2026-12-10", approved: true }]
         },
         {
-            id: 3,
-            name: "40L Çift Bölmeli Araç Buzdolabı",
-            category: "Kamp Buzdolabı",
-            condition: "Çok İyi",
-            city: "Bursa",
-            district: "Osmangazi",
-            phone: "0532 000 00 03",
-            phoneActive: true,
-            email: "buzdolabi@ornek.com",
-            contactPref: "phone",
-            ownerEmail: "admin",
-            price: 9200,
-            swapAllowed: true,
-            swapNote: "Üst model taşınabilir güç istasyonu ile takas değerlendirilir.",
+            id: 3, name: "40L Çift Bölmeli Araç Buzdolabı", category: "Kamp Buzdolabı", condition: "Çok İyi",
+            city: "Bursa", district: "Osmangazi", phone: "0532 000 00 03", phoneActive: true,
+            email: "buzdolabi@ornek.com", contactPref: "phone", ownerEmail: "admin", price: 9200,
+            swapAllowed: true, swapNote: "Üst model taşınabilir güç istasyonu ile takas değerlendirilir.",
             description: "12V/24V/220V uyumlu, sessiz kompresör. Sadece uzun yaz kamplarında çalıştırıldı.",
-            emoji: "🧊",
-            image: "",
-            reviews: []
+            emoji: "🧊", image: "", reviews: []
         },
         {
-            id: 4,
-            name: "Şişme Kamp Matı (Tek Kişilik)",
-            category: "Kamp Uyku Matı",
-            condition: "Sıfır Gibi",
-            city: "Ankara",
-            district: "Çankaya",
-            phone: "0532 000 00 04",
-            phoneActive: false,
-            email: "mat@ornek.com",
-            contactPref: "email",
-            ownerEmail: "admin",
-            price: 1250,
-            swapAllowed: false,
-            swapNote: "",
+            id: 4, name: "Şişme Kamp Matı (Tek Kişilik)", category: "Kamp Uyku Matı", condition: "Sıfır Gibi",
+            city: "Ankara", district: "Çankaya", phone: "0532 000 00 04", phoneActive: false,
+            email: "mat@ornek.com", contactPref: "email", ownerEmail: "admin", price: 1250,
+            swapAllowed: false, swapNote: "",
             description: "Patlak veya yama yok, taşıma çantası ve tamir kitiyle verilecek.",
-            emoji: "🧘",
-            image: "",
-            reviews: []
+            emoji: "🧘", image: "", reviews: []
         },
         {
-            id: 5,
-            name: "Taşınabilir Güç İstasyonu 1024Wh",
-            category: "Batarya / Powerhouse / Jeneratör",
-            condition: "Sıfır Gibi",
-            city: "İzmir",
-            district: "Urla",
-            phone: "0532 000 00 05",
-            phoneActive: true,
-            email: "enerji@ornek.com",
-            contactPref: "both",
-            ownerEmail: "admin",
-            price: 17500,
-            swapAllowed: true,
-            swapNote: "Katlanabilir 400W güneş paneli + fark ile takas olur.",
+            id: 5, name: "Taşınabilir Güç İstasyonu 1024Wh", category: "Batarya / Powerhouse / Jeneratör", condition: "Sıfır Gibi",
+            city: "İzmir", district: "Urla", phone: "0532 000 00 05", phoneActive: true,
+            email: "enerji@ornek.com", contactPref: "both", ownerEmail: "admin", price: 17500,
+            swapAllowed: true, swapNote: "Katlanabilir 400W güneş paneli + fark ile takas olur.",
             description: "LiFePO4 batarya, araç ve güneş paneli şarj kabloları tam. Kutusu mevcut.",
-            emoji: "🔋",
-            image: "",
-            reviews: [
-                { id: 102, author: "Hakan B.", rating: 5, text: "Buzdolabını ve telefonları 2 gün rahat çalıştırıyor.", date: "2026-12-15", approved: true }
-            ]
+            emoji: "🔋", image: "",
+            reviews: [{ id: 102, author: "Hakan B.", rating: 5, text: "Buzdolabını ve telefonları 2 gün rahat çalıştırıyor.", date: "2026-12-15", approved: true }]
         },
         {
-            id: 6,
-            name: "Katlanabilir Alüminyum Kamp Sandalyesi",
-            category: "Kamp Mobilyası",
-            condition: "İyi",
-            city: "Muğla",
-            district: "Datça",
-            phone: "0532 000 00 06",
-            phoneActive: true,
-            email: "sandalye@ornek.com",
-            contactPref: "both",
-            ownerEmail: "admin",
-            price: 850,
-            swapAllowed: false,
-            swapNote: "",
+            id: 6, name: "Katlanabilir Alüminyum Kamp Sandalyesi", category: "Kamp Mobilyası", condition: "İyi",
+            city: "Muğla", district: "Datça", phone: "0532 000 00 06", phoneActive: true,
+            email: "sandalye@ornek.com", contactPref: "both", ownerEmail: "admin", price: 850,
+            swapAllowed: false, swapNote: "",
             description: "Bardaklıklı, sağlam gövde. Taşıma kılıfı mevcut.",
-            emoji: "🪑",
-            image: "",
-            reviews: []
+            emoji: "🪑", image: "", reviews: []
         }
     ];
 
@@ -1844,6 +1745,10 @@
     let userEditingProductId = null;
     let editingCategoryIndex = null;
     let toastTimer = null;
+
+    // Leaflet harita değişkenleri
+    let leafletMap = null;
+    let leafletMarkers = null;
 
     function isAdminRole() { return activePanelRole === "admin"; }
     function hasStaffAccess() { return activePanelRole === "admin" || activePanelRole === "moderator"; }
@@ -1954,10 +1859,7 @@
     }
 
     function detectUserLocation(showFeedback = false) {
-        if (!navigator.geolocation) {
-            fetchWeather("Bursa");
-            return;
-        }
+        if (!navigator.geolocation) { fetchWeather("Bursa"); return; }
         navigator.geolocation.getCurrentPosition(
             (pos) => {
                 const nearest = findNearestCity(pos.coords.latitude, pos.coords.longitude);
@@ -1973,46 +1875,50 @@
         );
     }
 
-    // --- TÜRKİYE YOĞUNLUK HARİTASI (ADMIN) ---
+    // --- GERÇEK TÜRKİYE YOĞUNLUK HARİTASI (LEAFLET) ---
     function renderTurkeyMap() {
-        const svg = document.getElementById("tr-density-map");
-        if (!svg) return;
+        const container = document.getElementById("tr-density-map");
+        if (!container || typeof L === "undefined") return;
 
-        // Türkiye sınırını temsil eden stilize SVG arka plan
-        const bgPath = `
-            <path d="M 65 110 L 145 75 L 265 65 L 405 45 L 555 48 L 690 60 L 825 75 L 930 90 L 955 170 L 935 280 L 875 340 L 760 355 L 645 360 L 535 375 L 455 395 L 355 385 L 260 365 L 155 345 L 85 285 L 55 205 Z"
-                  fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
-            <text x="500" y="30" text-anchor="middle" font-size="13" fill="#475569" font-weight="700">KARADENİZ</text>
-            <text x="480" y="422" text-anchor="middle" font-size="13" fill="#475569" font-weight="700">AKDENİZ</text>
-            <text x="26" y="235" text-anchor="middle" font-size="12" fill="#475569" font-weight="700" transform="rotate(-90 26 235)">EGE</text>
-        `;
+        if (!leafletMap) {
+            leafletMap = L.map("tr-density-map", {
+                scrollWheelZoom: false
+            }).setView([39.0, 35.2], 6);
 
-        const minLon = 25.5, maxLon = 44.8, minLat = 35.8, maxLat = 42.2;
-        const padX = 58, padY = 48, w = 1000 - padX * 2, h = 440 - padY * 2;
+            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                attribution: "&copy; OpenStreetMap",
+                maxZoom: 12,
+                minZoom: 5
+            }).addTo(leafletMap);
 
-        const dots = Object.entries(CITY_COORDS).map(([city, [lat, lon]]) => {
-            const x = padX + ((lon - minLon) / (maxLon - minLon)) * w;
-            const y = padY + ((maxLat - lat) / (maxLat - minLat)) * h;
+            leafletMarkers = L.layerGroup().addTo(leafletMap);
+        }
+
+        leafletMarkers.clearLayers();
+
+        Object.entries(CITY_COORDS).forEach(([city, [lat, lon]]) => {
             const adCount = products.filter(p => p.city === city).length;
             const userCount = users.filter(u => u.city === city).length;
             const total = adCount + userCount;
 
-            let color = "#cbd5e1", r = 6;
-            if (total === 1) { color = "#86efac"; r = 8.5; }
-            else if (total === 2) { color = "#16a34a"; r = 11; }
-            else if (total >= 3) { color = "#d97706"; r = 13.5; }
+            let color = "#94a3b8", radius = 5;
+            if (total === 1) { color = "#22c55e"; radius = 8; }
+            else if (total === 2) { color = "#15803d"; radius = 11; }
+            else if (total >= 3) { color = "#d97706"; radius = 14; }
 
-            return `
-                <g onclick="selectMapCity('${city}')">
-                    <circle class="map-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${color}">
-                        <title>${city}: ${adCount} ilan, ${userCount} üye</title>
-                    </circle>
-                    ${total > 0 ? `<text x="${x.toFixed(1)}" y="${(y + 3.5).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="800" fill="${total >= 2 ? '#ffffff' : '#1c2420'}" style="pointer-events:none;">${total}</text>` : ""}
-                </g>
-            `;
-        }).join("");
+            const marker = L.circleMarker([lat, lon], {
+                radius: radius,
+                fillColor: color,
+                color: "#ffffff",
+                weight: 1.5,
+                fillOpacity: total > 0 ? 0.92 : 0.55
+            }).addTo(leafletMarkers);
 
-        svg.innerHTML = bgPath + dots;
+            marker.bindTooltip(`${city}: ${adCount} ilan, ${userCount} üye`);
+            marker.on("click", () => selectMapCity(city));
+        });
+
+        setTimeout(() => leafletMap.invalidateSize(), 180);
     }
 
     function selectMapCity(city) {
@@ -2267,7 +2173,6 @@
             : `<div class="empty-state">Aradığınız kriterlere uygun kamp ürünü bulunamadı.</div>`;
     }
 
-    // --- KULLANICI ÜYELİK, GİRİŞ & ŞİFREMİ UNUTTUM ---
     function switchUserTab(tab) {
         document.getElementById("tab-login").classList.toggle("active", tab === "login" || tab === "forgot" || tab === "reset");
         document.getElementById("tab-register").classList.toggle("active", tab === "register");
@@ -2625,7 +2530,6 @@
         showToast("İlanınız yayınlandı!");
     });
 
-    // --- ADMIN & MODERATÖR PANELİ ---
     function updateAdminView() {
         const loginView = document.getElementById("admin-login-view");
         const panelView = document.getElementById("admin-panel-view");
