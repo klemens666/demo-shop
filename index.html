@@ -320,6 +320,17 @@
         .btn-danger { background: var(--danger); color: #fff; }
         .btn-success { background: var(--success); color: #fff; }
 
+        .role-select {
+            padding: 0.32rem 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: var(--card);
+            color: var(--text);
+            cursor: pointer;
+        }
+
         .link-btn {
             background: none;
             border: none;
@@ -614,7 +625,7 @@
         }
 
         .admin-item-left { display: flex; align-items: center; gap: 0.65rem; }
-        .admin-item-actions { display: flex; gap: 0.35rem; flex-shrink: 0; flex-wrap: wrap; }
+        .admin-item-actions { display: flex; gap: 0.35rem; flex-shrink: 0; flex-wrap: wrap; align-items: center; }
 
         .admin-thumb {
             width: 42px;
@@ -642,6 +653,9 @@
 
         .status-approved { background: #dcfce7; color: #166534; }
         .status-pending { background: #fef3c7; color: #92400e; }
+        .role-admin { background: #fee2e2; color: #991b1b; }
+        .role-moderator { background: #dbeafe; color: #1e40af; }
+        .role-user { background: #e5e7eb; color: #374151; }
 
         .badword-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.6rem; }
 
@@ -765,7 +779,7 @@
 <body>
 
 <div class="demo-banner">
-    Demo/Test İkinci El Kamp Ekipmanları Sitesi — E-posta doğrulama, şifre sıfırlama ve siparişler tarayıcıda simüle edilir.
+    Demo/Test İkinci El Kamp Ekipmanları Sitesi — E-posta doğrulama, rol yetkileri ve siparişler tarayıcıda simüle edilir.
 </div>
 
 <header>
@@ -777,7 +791,7 @@
     <div class="nav-actions">
         <button class="btn-nav" id="user-panel-btn" onclick="openModal('user-modal')">👤 Üye Ol / Giriş</button>
         <button class="btn-admin" id="admin-panel-btn" onclick="openModal('admin-modal')">
-            Admin Paneli<span class="pending-badge" id="pending-badge">0</span>
+            <span id="admin-panel-btn-text">Admin Paneli</span><span class="pending-badge" id="pending-badge">0</span>
         </button>
         <button class="cart-btn" onclick="openCart()">
             🛒 <span id="cart-count">0</span>
@@ -802,7 +816,7 @@
                 <h2 id="search-results-title">Arama Sonuçları</h2>
                 <p id="search-results-count"></p>
             </div>
-            <button class="btn btn-outline btn-sm" onclick="clearSearch()">Bölümlere Dön</button>
+            <button class="btn btn-outline btn-sm" onclick="clearSearch()">← Kamp Bölümleri</button>
         </div>
         <div class="product-row-list" id="search-results-list"></div>
     </section>
@@ -814,7 +828,10 @@
 <div class="modal" id="category-modal">
     <div class="panel-header">
         <h3 id="cat-modal-title">Bölüm</h3>
-        <button class="close-btn" onclick="closeAll()">&times;</button>
+        <div class="header-right">
+            <button class="btn btn-outline btn-sm" onclick="closeAll()">← Kamp Bölümleri</button>
+            <button class="close-btn" onclick="closeAll()">&times;</button>
+        </div>
     </div>
     <div class="modal-body">
         <div class="product-row-list" id="cat-modal-list"></div>
@@ -1021,7 +1038,7 @@
     </div>
 </aside>
 
-<!-- Admin Paneli Modalı -->
+<!-- Admin / Moderatör Paneli Modalı -->
 <div class="modal" id="admin-modal">
     <div class="panel-header">
         <h3 id="admin-modal-title">Admin Girişi</h3>
@@ -1052,7 +1069,7 @@
         <div id="admin-panel-view" style="display:none; flex-direction:column; gap:1.25rem;">
             <form id="add-product-form" class="form-grid">
                 <div class="form-group full">
-                    <h4 style="color:var(--primary);">İlan Ekle / Düzenle (Admin)</h4>
+                    <h4 style="color:var(--primary);" id="admin-prod-form-heading">İlan Ekle / Düzenle</h4>
                 </div>
                 <div class="form-group">
                     <label for="prod-name">İlan / Ürün Adı</label>
@@ -1134,7 +1151,8 @@
                 </div>
             </form>
 
-            <div class="section-box">
+            <!-- SADECE ADMIN -->
+            <div class="section-box admin-only-section">
                 <h4 style="margin-bottom:0.6rem; color:var(--primary);">Kategori Yönetimi</h4>
                 <form id="category-form" class="form-grid" style="margin-bottom:0.9rem;">
                     <div class="form-group">
@@ -1162,8 +1180,9 @@
                 <div class="admin-list" id="admin-product-list"></div>
             </div>
 
-            <div class="section-box">
-                <h4 style="margin-bottom:0.6rem;">Kayıtlı Üyeler & Şifre Sıfırlama</h4>
+            <!-- SADECE ADMIN -->
+            <div class="section-box admin-only-section">
+                <h4 style="margin-bottom:0.6rem;">Kayıtlı Üyeler, Rol Tanımlama & Şifre Sıfırlama</h4>
                 <div class="admin-list" id="admin-user-list"></div>
                 <div class="reset-result-box" id="admin-reset-result"></div>
             </div>
@@ -1182,7 +1201,8 @@
                 <div class="badword-tags" id="badword-list"></div>
             </div>
 
-            <div class="section-box">
+            <!-- SADECE ADMIN -->
+            <div class="section-box admin-only-section">
                 <h4 style="margin-bottom:0.65rem;">Admin Giriş Bilgilerini Değiştir</h4>
                 <form id="change-creds-form" class="form-grid">
                     <div class="form-group">
@@ -1207,7 +1227,7 @@
     <div class="panel-header">
         <h3 id="detail-title">Ürün Detayı</h3>
         <div class="header-right">
-            <button id="detail-back-btn" class="btn btn-outline btn-sm" style="display:none;" onclick="backToCategoryModal()">← Bölüme Dön</button>
+            <button id="detail-back-btn" class="btn btn-outline btn-sm" style="display:none;" onclick="backToCategoryModal()">← Geri Dön</button>
             <button class="close-btn" onclick="closeAll()">&times;</button>
         </div>
     </div>
@@ -1224,6 +1244,12 @@
     const BADWORDS_KEY = "kamp_ikinci_el_badwords_v2";
     const DEFAULT_CREDS = { username: "admin", password: "1234" };
     const MAX_FILE_BYTES = 2 * 1024 * 1024;
+
+    const ROLE_LABELS = {
+        admin: "Admin",
+        moderator: "Moderatör",
+        user: "Üye"
+    };
 
     const TR_LOCATIONS = {
         "Adana": ["Seyhan", "Çukurova", "Yüreğir", "Sarıçam", "Ceyhan", "Kozan"],
@@ -1481,12 +1507,13 @@
     }
 
     let categories = loadJson(CATEGORIES_KEY, DEFAULT_CATEGORIES.map(c => ({ ...c })));
-    let users = loadJson(USERS_KEY, []);
+    let users = loadJson(USERS_KEY, []).map(u => ({ ...u, role: u.role || "user" }));
     let adminCreds = loadJson(ADMIN_AUTH_KEY, { ...DEFAULT_CREDS });
     let badWords = loadJson(BADWORDS_KEY, [...DEFAULT_BADWORDS]);
     let products = loadJson(STORAGE_KEY, defaultProducts);
 
-    let isAdminLoggedIn = false;
+    // Aktif yönetim rolü: null | "admin" | "moderator"
+    let activePanelRole = null;
     let currentUser = null;
     let pendingVerifyEmail = null;
     let pendingResetEmail = null;
@@ -1499,6 +1526,14 @@
     let userEditingProductId = null;
     let editingCategoryIndex = null;
     let toastTimer = null;
+
+    function isAdminRole() {
+        return activePanelRole === "admin";
+    }
+
+    function hasStaffAccess() {
+        return activePanelRole === "admin" || activePanelRole === "moderator";
+    }
 
     const formatTL = (val) =>
         Number(val).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL";
@@ -1746,10 +1781,23 @@
         const logoutBtn = document.getElementById("user-logout-btn");
         const navBtn = document.getElementById("user-panel-btn");
         const adminBtn = document.getElementById("admin-panel-btn");
+        const adminBtnText = document.getElementById("admin-panel-btn-text");
 
         if (currentUser) {
-            isAdminLoggedIn = false; // Normal kullanıcı giriş yaptığında admin oturumu kapalı tutulur
-            if (adminBtn) adminBtn.style.display = "none"; // Admin butonu normal üyeden gizlenir
+            const role = currentUser.role || "user";
+            // Kullanıcının rolüne göre otomatik yetki tanımla
+            if (role === "admin") {
+                activePanelRole = "admin";
+                if (adminBtn) adminBtn.style.display = "inline-block";
+                if (adminBtnText) adminBtnText.textContent = "Admin Paneli";
+            } else if (role === "moderator") {
+                activePanelRole = "moderator";
+                if (adminBtn) adminBtn.style.display = "inline-block";
+                if (adminBtnText) adminBtnText.textContent = "Moderatör Paneli";
+            } else {
+                activePanelRole = null;
+                if (adminBtn) adminBtn.style.display = "none";
+            }
 
             authView.style.display = "none";
             dashView.style.display = "flex";
@@ -1757,7 +1805,9 @@
             logoutBtn.style.display = "inline-block";
             navBtn.textContent = `👤 ${currentUser.name}`;
             document.getElementById("user-welcome-bar").innerHTML =
-                `Hoş geldiniz <strong>${currentUser.name}</strong> (${currentUser.email}) — Buradan ilan ekleyip iletişim tercihlerinizi yönetebilirsiniz.`;
+                `Hoş geldiniz <strong>${currentUser.name}</strong> (${currentUser.email})
+                 <span class="status-pill role-${role}">${ROLE_LABELS[role] || "Üye"}</span><br>
+                 <small>Buradan ilan ekleyip iletişim tercihlerinizi yönetebilirsiniz.</small>`;
             document.getElementById("u-prod-phone").value = currentUser.phone || "";
             syncCategorySelects();
             if (!document.getElementById("u-prod-city").options.length) {
@@ -1766,7 +1816,8 @@
             }
             renderUserProducts();
         } else {
-            if (adminBtn) adminBtn.style.display = "inline-block"; // Çıkış yapılınca admin giriş butonu geri gelir
+            if (adminBtn) adminBtn.style.display = "inline-block";
+            if (adminBtnText) adminBtnText.textContent = activePanelRole === "moderator" ? "Moderatör Paneli" : "Admin Paneli";
 
             authView.style.display = "block";
             dashView.style.display = "none";
@@ -1779,7 +1830,9 @@
 
     function userLogout() {
         currentUser = null;
+        activePanelRole = null;
         updateUserView();
+        updateAdminView();
         showToast("Kullanıcı oturumu kapatıldı.");
     }
 
@@ -1803,7 +1856,11 @@
 
         const autoPass = generatePassword(10);
         const verifyCode = generateVerifyCode();
-        users.push({ name, email, phone, password: autoPass, verifyCode, verified: false, createdAt: new Date().toISOString().slice(0, 10) });
+        users.push({
+            name, email, phone, password: autoPass,
+            verifyCode, verified: false, role: "user",
+            createdAt: new Date().toISOString().slice(0, 10)
+        });
         saveJson(USERS_KEY, users);
         pendingVerifyEmail = email;
 
@@ -1862,7 +1919,11 @@
         currentUser = user;
         errEl.style.display = "none";
         updateUserView();
-        showToast("Giriş başarılı!");
+        showToast(user.role === "admin"
+            ? "Giriş başarılı! Admin yetkileriniz otomatik tanımlandı."
+            : user.role === "moderator"
+                ? "Giriş başarılı! Moderatör yetkileriniz otomatik tanımlandı."
+                : "Giriş başarılı!");
     });
 
     document.getElementById("user-forgot-form").addEventListener("submit", (e) => {
@@ -2045,28 +2106,46 @@
         showToast("İlanınız yayınlandı!");
     });
 
-    // --- ADMIN PANELİ ---
+    // --- ADMIN & MODERATÖR PANELİ ---
     function updateAdminView() {
         const loginView = document.getElementById("admin-login-view");
         const panelView = document.getElementById("admin-panel-view");
         const titleEl = document.getElementById("admin-modal-title");
         const logoutBtn = document.getElementById("admin-logout-btn");
+        const formHeading = document.getElementById("admin-prod-form-heading");
         document.getElementById("login-error").style.display = "none";
 
-        if (isAdminLoggedIn && !currentUser) {
+        if (hasStaffAccess()) {
+            const isAdmin = isAdminRole();
+            const displayUser = currentUser ? currentUser.name : adminCreds.username;
+
             loginView.style.display = "none";
             panelView.style.display = "flex";
-            titleEl.textContent = `Admin Paneli (${adminCreds.username})`;
+            titleEl.textContent = isAdmin
+                ? `Admin Paneli (${displayUser})`
+                : `Moderatör Paneli (${displayUser})`;
+            formHeading.textContent = isAdmin
+                ? "İlan Ekle / Düzenle (Admin)"
+                : "İlan Ekle / Düzenle (Moderatör)";
             logoutBtn.style.display = "inline-block";
-            document.getElementById("new-admin-user").value = adminCreds.username;
+
+            // Sadece adminin görebileceği alanları göster/gizle
+            document.querySelectorAll(".admin-only-section").forEach(el => {
+                el.style.display = isAdmin ? "block" : "none";
+            });
+
+            if (isAdmin) {
+                document.getElementById("new-admin-user").value = adminCreds.username;
+                renderAdminCategories();
+                renderAdminUsers();
+            }
+
             syncCategorySelects();
             if (!document.getElementById("prod-city").options.length) {
                 populateCities("prod-city", "Bursa");
                 populateDistricts("prod-city", "prod-district");
             }
-            renderAdminCategories();
             renderAdminList();
-            renderAdminUsers();
             renderAdminReviews();
             renderBadWords();
         } else {
@@ -2082,15 +2161,23 @@
         }
     }
 
-    function adminLogout() { isAdminLoggedIn = false; updateAdminView(); showToast("Admin oturumu kapatıldı."); }
+    function adminLogout() {
+        activePanelRole = null;
+        if (currentUser && (currentUser.role === "admin" || currentUser.role === "moderator")) {
+            currentUser = null;
+        }
+        updateUserView();
+        updateAdminView();
+        showToast("Yönetim oturumu kapatıldı.");
+    }
 
     document.getElementById("admin-login-form").addEventListener("submit", (e) => {
         e.preventDefault();
         const user = document.getElementById("login-user").value.trim();
         const pass = document.getElementById("login-pass").value;
         if (user === adminCreds.username && pass === adminCreds.password) {
-            currentUser = null; // Açık kullanıcı oturumu varsa kapat
-            isAdminLoggedIn = true;
+            currentUser = null;
+            activePanelRole = "admin";
             updateUserView();
             updateAdminView();
             showToast("Admin girişi başarılı!");
@@ -2099,6 +2186,7 @@
 
     document.getElementById("change-creds-form").addEventListener("submit", (e) => {
         e.preventDefault();
+        if (!isAdminRole()) return showToast("Bu işlem için admin yetkisi gerekir.");
         const newUser = document.getElementById("new-admin-user").value.trim();
         const newPass = document.getElementById("new-admin-pass").value;
         if (!newUser || newPass.length < 4) return;
@@ -2115,21 +2203,46 @@
             container.innerHTML = `<p style="color:var(--muted); font-size:0.88rem;">Henüz kayıtlı üye yok.</p>`;
             return;
         }
-        container.innerHTML = users.map((u, idx) => `
+        container.innerHTML = users.map((u, idx) => {
+            const role = u.role || "user";
+            return `
             <div class="admin-item">
                 <div>
                     <strong>${u.name}</strong> (${u.email})
-                    <span class="status-pill ${u.verified ? "status-approved" : "status-pending"}">${u.verified ? "Doğrulandı" : "Bekliyor"}</span><br>
+                    <span class="status-pill ${u.verified ? "status-approved" : "status-pending"}">${u.verified ? "Doğrulandı" : "Bekliyor"}</span>
+                    <span class="status-pill role-${role}">${ROLE_LABELS[role] || "Üye"}</span><br>
                     <small style="color:var(--muted);">Tel: ${u.phone || "-"} • Kayıt: ${u.createdAt}</small>
                 </div>
                 <div class="admin-item-actions">
+                    <select class="role-select" onchange="changeUserRole(${idx}, this.value)" title="Kullanıcı Rolü">
+                        <option value="user" ${role === "user" ? "selected" : ""}>Üye</option>
+                        <option value="moderator" ${role === "moderator" ? "selected" : ""}>Moderatör</option>
+                        <option value="admin" ${role === "admin" ? "selected" : ""}>Admin</option>
+                    </select>
                     <button class="btn btn-warning btn-sm" onclick="adminResetUserPassword(${idx})">🔑 Şifre Sıfırla & Gönder</button>
                 </div>
-            </div>
-        `).join("");
+            </div>`;
+        }).join("");
+    }
+
+    function changeUserRole(index, newRole) {
+        if (!isAdminRole()) return showToast("Rol değiştirmek için admin yetkisi gerekir.");
+        const u = users[index];
+        if (!u) return;
+        u.role = newRole;
+        saveJson(USERS_KEY, users);
+        if (currentUser && currentUser.email === u.email) {
+            currentUser.role = newRole;
+            updateUserView();
+            updateAdminView();
+        } else {
+            renderAdminUsers();
+        }
+        showToast(`${u.name} rolü "${ROLE_LABELS[newRole]}" olarak güncellendi.`);
     }
 
     function adminResetUserPassword(index) {
+        if (!isAdminRole()) return;
         const u = users[index];
         if (!u) return;
         const newPass = generatePassword(10);
@@ -2186,6 +2299,7 @@
     }
 
     function startCategoryEdit(index) {
+        if (!isAdminRole()) return;
         const c = categories[index];
         if (!c) return;
         editingCategoryIndex = index;
@@ -2204,6 +2318,7 @@
     }
 
     function deleteCategory(index) {
+        if (!isAdminRole()) return;
         if (categories.length <= 1) return showToast("En az bir kategori kalmalıdır.");
         categories.splice(index, 1);
         saveJson(CATEGORIES_KEY, categories);
@@ -2213,6 +2328,7 @@
 
     document.getElementById("category-form").addEventListener("submit", (e) => {
         e.preventDefault();
+        if (!isAdminRole()) return showToast("Bu işlem için admin yetkisi gerekir.");
         const name = document.getElementById("cat-name-input").value.trim();
         const icon = document.getElementById("cat-icon-input").value.trim() || "📦";
         const desc = document.getElementById("cat-desc-input").value.trim();
@@ -2342,7 +2458,9 @@
         if (editingProductId === id) cancelEdit();
         products = products.filter(p => p.id !== id);
         cart = cart.filter(i => i.id !== id);
-        saveProducts(); renderMainView(); renderAdminCategories(); renderAdminList(); renderCart();
+        saveProducts(); renderMainView();
+        if (isAdminRole()) renderAdminCategories();
+        renderAdminList(); renderCart();
         showToast("İlan silindi.");
     }
 
@@ -2362,6 +2480,7 @@
 
     document.getElementById("add-product-form").addEventListener("submit", (e) => {
         e.preventDefault();
+        if (!hasStaffAccess()) return;
         const name = document.getElementById("prod-name").value.trim();
         const category = document.getElementById("prod-cat").value;
         const condition = document.getElementById("prod-condition").value;
@@ -2383,17 +2502,21 @@
             name, category, condition, price, city, district,
             phone, phoneActive, email, contactPref, description, emoji,
             image: uploadedBase64 || url || "",
-            ownerEmail: "admin"
+            ownerEmail: currentUser ? currentUser.email : "admin"
         };
 
         if (editingProductId !== null) {
             const idx = products.findIndex(p => p.id === editingProductId);
             if (idx !== -1) products[idx] = { ...products[idx], ...data };
-            saveProducts(); cancelEdit(); renderMainView(); renderAdminCategories(); renderAdminList();
+            saveProducts(); cancelEdit(); renderMainView();
+            if (isAdminRole()) renderAdminCategories();
+            renderAdminList();
             return showToast("İlan güncellendi!");
         }
         products.unshift({ id: Date.now(), ...data, reviews: [] });
-        saveProducts(); cancelEdit(); renderMainView(); renderAdminCategories(); renderAdminList();
+        saveProducts(); cancelEdit(); renderMainView();
+        if (isAdminRole()) renderAdminCategories();
+        renderAdminList();
         showToast("Yeni ilan eklendi!");
     });
 
@@ -2404,7 +2527,17 @@
         const approved = getApprovedReviews(p);
         const { avg, count } = getRatingStats(p);
         document.getElementById("detail-title").textContent = p.name;
-        document.getElementById("detail-back-btn").style.display = currentOpenCategory ? "inline-block" : "none";
+
+        const backBtn = document.getElementById("detail-back-btn");
+        if (currentOpenCategory) {
+            backBtn.textContent = `← ${currentOpenCategory}`;
+            backBtn.style.display = "inline-block";
+        } else if (searchQuery.trim()) {
+            backBtn.textContent = "← Arama Sonuçları";
+            backBtn.style.display = "inline-block";
+        } else {
+            backBtn.style.display = "none";
+        }
 
         const showPhone = p.phone && p.phoneActive !== false && (p.contactPref === "phone" || p.contactPref === "both" || !p.contactPref);
         const showEmail = p.email && (p.contactPref === "email" || p.contactPref === "both" || !p.contactPref);
@@ -2500,7 +2633,7 @@
         if (checkProfanity(author) || checkProfanity(text)) return showToast("Uygunsuz kelime tespit edildi!");
         if (!product.reviews) product.reviews = [];
         product.reviews.unshift({ id: Date.now(), author, rating, text, date: new Date().toISOString().slice(0, 10), approved: false });
-        saveProducts(); openDetail(productId); showToast("Yorumunuz alındı, admin onayından sonra yayınlanacak.");
+        saveProducts(); openDetail(productId); showToast("Yorumunuz alındı, yönetici onayından sonra yayınlanacak.");
     }
 
     function addToCart(id) {
@@ -2560,8 +2693,8 @@
     function openCart() { document.getElementById("overlay").classList.add("active"); document.getElementById("cart-sidebar").classList.add("open"); }
 
     function openModal(id) {
-        if (id === "admin-modal" && currentUser && !isAdminLoggedIn) {
-            showToast("Admin paneline erişim yetkiniz yok.");
+        if (id === "admin-modal" && currentUser && !hasStaffAccess()) {
+            showToast("Yönetim paneline erişim yetkiniz yok.");
             return;
         }
         currentOpenCategory = null;
